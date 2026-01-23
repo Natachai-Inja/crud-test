@@ -6,10 +6,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
 
 Route::middleware([CheckAuth::class])->group(function () {
-    Route::get('/', function () {
-        return redirect()->route('users.index');
-    });
-    Route::resource('users', UserController::class);
+    Route::get('/', [UserController::class, 'index']);
+    Route::resource('users', UserController::class);  // รวม route POST /users (store)
 });
 
 Route::get('/login', function () {

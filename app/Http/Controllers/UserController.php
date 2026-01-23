@@ -32,20 +32,28 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
+        // Debug: ดูข้อมูลที่ส่งมา
+        // dd($request->all());
+        
         $request->validate([
-            'name' => 'required',
+            'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users',
             'password' => 'required|min:6'
         ]);
 
-        User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-        ]);
+        try {
+            User::create([
+                'name' => $request->name,
+                'email' => $request->email,
+                'password' => Hash::make($request->password),
+            ]);
 
-        return redirect()->route('users.index')
-                         ->with('success', 'เพิ่มผู้ใช้เรียบร้อยแล้ว');
+            return redirect()->route('users.index')
+                            ->with('success', 'เพิ่มผู้ใช้เรียบร้อยแล้ว');
+        } catch (\Exception $e) {
+            return redirect()->route('users.index')
+                            ->with('error', 'เกิดข้อผิดพลาด: ' . $e->getMessage());
+        }
     }
 
     /**
