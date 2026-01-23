@@ -6,11 +6,13 @@
             <div class="card card-warning card-outline mb-4">
                 <!--begin::Header-->
                 <div class="card-header">
+                    <h1>{{ auth()->user()->name }}</h1>
                     <div class="card-title">Add User</div>
                 </div>
                 <!--end::Header-->
                 <!--begin::Form-->
-                <form>
+                <form action="{{ route('users.store') }}" method="POST">
+                    @csrf
                     <!--begin::Body-->
                     <div class="card-body">
                         <div class="row mb-3">

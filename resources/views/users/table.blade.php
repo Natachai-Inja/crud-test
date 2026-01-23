@@ -1,33 +1,35 @@
-<div class="col-12">
-    <div class="card mb-4">
-        <div class="card-header">
-            <h3 class="card-title">User Management</h3>
-        </div>
-        <!-- /.card-header -->
-        <div class="card-body p-0">
-            <table class="table table-striped" role="table">
-                <thead>
-                    <tr>
-                        <th style="width: 10px" scope="col">#</th>
-                        <th scope="col">Username</th>
-                        <th scope="col">Name</th>
-                        <th style="width: 200px" scope="col">Tools</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr class="align-middle">
-                        <td>1.</td>
-                        <td>Username</td>
-                        <td>Name</td>
-                        <td>
-                            <a class="btn btn-warning mr-2" href="#">Edit</a>
-                            <button class="btn btn-danger ml-2" type="button">Del</button>
-                        </td>
-                    </tr>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Tools</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach ($users as $user)
+        <tr>
+            <td>{{ $loop->iteration }}</td>
+            <td>{{ $user->name }}</td>
+            <td>{{ $user->email }}</td>
+            <td>
+                <!-- Edit -->
+                <a href="{{ route('users.edit', $user->id) }}"
+                   class="btn btn-warning btn-sm">Edit</a>
 
-                </tbody>
-            </table>
-        </div>
-        <!-- /.card-body -->
-    </div>
-</div>
+                <!-- Delete -->
+                <form action="{{ route('users.destroy', $user->id) }}"
+                      method="POST" style="display:inline;">
+                    @csrf
+                    @method('DELETE')
+                    <button class="btn btn-danger btn-sm"
+                        onclick="return confirm('ยืนยันการลบ?')">
+                        Del
+                    </button>
+                </form>
+            </td>
+        </tr>
+        @endforeach
+    </tbody>
+</table>
